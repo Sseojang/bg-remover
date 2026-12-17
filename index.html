@@ -40,7 +40,7 @@
   <ul id="list"></ul>
 </main>
 <footer>
-  처음 한 번은 AI 모델(약 80MB)을 내려받느라 1~2분 걸릴 수 있습니다. 그다음부터는 빠릅니다.<br>
+  처음 한 번은 AI 모델(약 44MB)을 내려받느라 1~2분 걸릴 수 있습니다. 그다음부터는 빠릅니다.<br>
   배경 제거 엔진: <a href="https://github.com/imgly/background-removal-js">@imgly/background-removal</a> (AGPL-3.0) ·
   <a href="https://github.com/Sseojang/bg-remover">소스 코드</a>
 </footer>
@@ -56,6 +56,7 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 async function cut(file) {
   status.textContent = file.name + " 처리 중…";
   const blob = await removeBackground(file, {
+    model: "isnet_quint8",
     progress: (key, now, total) => {
       if (key.startsWith("fetch")) status.textContent = "AI 모델 내려받는 중… " + Math.round(now / total * 100) + "%";
       else status.textContent = file.name + " 배경 지우는 중…";
